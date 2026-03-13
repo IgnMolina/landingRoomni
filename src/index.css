@@ -1,0 +1,48 @@
+:root {
+  /* Paleta Roomni */
+  --color-primary: #0F4C5C;    /* Azul Oscuro */
+  --color-secondary: #58B0B0;  /* Turquesa */
+  --color-bg-light: #F0F4F8;   /* Fondo muy suave */
+  --color-text-main: #2D3748;
+  --color-white: #ffffff;
+  --gradient-main: linear-gradient(135deg, var(--color-primary) 0%, #1a6b80 100%);
+  
+  font-family: 'Montserrat', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* ESTO ES LO QUE ARREGLA EL ANCHO */
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden; /* Evita scroll horizontal accidental */
+}
+
+/* Asegura que la aplicación ocupe todo el espacio */
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  max-width: 100%; /* Vite suele poner esto en 1280px, aquí lo forzamos al 100% */
+  text-align: left; /* Vite suele ponerlo centrado, lo cambiamos a normal */
+}
+
+/* Clases utilitarias globales */
+.container {
+  max-width: 1200px; /* Ancho máximo para el CONTENIDO, no para el fondo */
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+h1, h2, h3 {
+  line-height: 1.1;
+  color: var(--color-primary);
+}
+
+button {
+  cursor: pointer;
+}

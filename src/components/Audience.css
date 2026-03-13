@@ -1,0 +1,139 @@
+.audience-section {
+  padding: 100px 0;
+  background-color: var(--color-primary); /* Azul Petróleo de fondo */
+  color: var(--color-white);
+  overflow: hidden; /* Evita desbordes si la imagen es muy grande */
+}
+
+.audience-content {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  flex-direction: column; /* Mobile first */
+}
+
+@media (min-width: 968px) {
+  .audience-content {
+    flex-direction: row;
+  }
+}
+
+/* --- Estilos de Texto --- */
+.audience-text {
+  flex: 1;
+}
+
+.audience-text h2 {
+  color: var(--color-secondary); /* Turquesa para resaltar sobre fondo oscuro */
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.audience-text > p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.audience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.audience-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.check-icon {
+  background-color: var(--color-secondary);
+  color: var(--color-primary);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0; /* Evita que el icono se aplaste */
+  margin-top: 5px; /* Alineación óptica con el título */
+}
+
+.audience-item h4 {
+  color: var(--color-white);
+  margin: 0 0 5px 0;
+  font-size: 1.25rem;
+}
+
+.audience-item p {
+  margin: 0;
+  opacity: 0.8;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* 1. El contenedor de la imagen: Es el punto de referencia */
+.audience-image {
+  flex: 1;
+  width: 100%;
+  position: relative; /* Necesario para que los cuadros floten respecto a esto */
+  z-index: 10;        /* Asegura que esté por encima del fondo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Damos un poco de margen para que los cuadros no se corten */
+  margin: 30px; 
+}
+
+/* 2. Estilo para la imagen o el placeholder (Para que esté AL FRENTE) */
+.audience-image img, 
+.image-placeholder {
+  position: relative;
+  z-index: 2; /* Importante: La imagen va encima (capa 2) */
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4); /* Sombra fuerte para despegarla del fondo */
+  width: 100%;
+  max-width: 500px; /* O el tamaño que prefieras */
+  display: block;
+}
+
+/* 3. Cuadro Arriba-Izquierda (Decoración) */
+.audience-image::before {
+  content: '';
+  position: absolute;
+  top: -25px;         /* Lo subimos un poco */
+  left: -25px;        /* Lo sacamos a la izquierda */
+  width: 180px;       /* Tamaño del cuadro */
+  height: 180px;
+  
+  /* Estilo visual: Borde turquesa brillante */
+  border: 2px solid var(--color-secondary); 
+  background-color: rgba(88, 176, 176, 0.1); /* Relleno muy suave */
+  border-radius: 24px;
+  
+  z-index: 1;         /* Detrás de la imagen (capa 1) */
+  transform: rotate(-10deg); /* Lo inclinamos un poco */
+  transition: all 0.3s ease;
+}
+
+/* 4. Cuadro Abajo-Derecha (Decoración Sólida/Brillante) */
+.audience-image::after {
+  content: '';
+  position: absolute;
+  bottom: -25px;      /* Lo bajamos */
+  right: -25px;       /* Lo sacamos a la derecha */
+  width: 180px;
+  height: 180px;
+  
+  /* Estilo visual: Gradiente o Color sólido */
+  background: linear-gradient(135deg, var(--color-bg-light) 0%, rgba(255, 255, 255, 0.2) 100%);
+  border-radius: 24px;
+  
+  z-index: 1;         /* Detrás de la imagen (capa 1) */
+  transform: rotate(10deg); /* Inclinado al otro lado */
+  backdrop-filter: blur(5px); /* Efecto vidrio si pasa sobre algo */
+}
+

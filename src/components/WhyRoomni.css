@@ -1,0 +1,153 @@
+/* SECCIÓN OSCURA (Continúa el color del Hero) */
+.why-section {
+  background-color: var(--color-primary); /* Azul Petróleo */
+  padding: 80px 0 180px; /* Espacio extra abajo para la ola */
+  color: white;
+  position: relative;
+  overflow: hidden; /* Para que la ola no desborde */
+}
+
+/* Encabezado de la sección */
+.section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 60px;
+  position: relative;
+  z-index: 2;
+}
+
+.section-header h2 {
+  color: white;
+  font-size: 3.9rem;
+  font-weight: 800;
+}
+
+.section-header p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.8rem;
+  line-height: 1.6;
+}
+
+/* --- GRID RESPONSIVE (4 EN FILA) --- */
+.why-grid {
+  display: grid;
+  gap: 25px;
+  position: relative;
+  z-index: 2;
+  
+  /* Móvil: 1 columna */
+  grid-template-columns: 1fr;
+}
+
+/* Tablet: 2 columnas */
+@media (min-width: 700px) {
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Escritorio: 4 columnas en fila (OBLIGATORIO) */
+@media (min-width: 1100px) {
+  .why-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* --- TARJETAS --- */
+.concept-card {
+  background: white;
+  padding: 35px 25px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Efecto Hover en la tarjeta */
+.concept-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3); 
+}
+
+/* Línea de color superior (animación hover) */
+.concept-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.concept-card:hover::before {
+  opacity: 1;
+}
+
+/* --- ESTILOS DE LOS ICONOS (SVG) --- */
+.icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%; /* Círculo perfecto */
+  background: #F0F4F8; /* Gris muy suave para contraste */
+  margin-bottom: 20px;
+  flex-shrink: 0;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.03); /* Sombra interna sutil */
+}
+
+.icon-svg {
+  width: 28px;
+  height: 28px;
+  color: var(--color-secondary); /* Los iconos se pintan de Turquesa */
+  transition: transform 0.3s ease;
+}
+
+/* El icono crece un poco al pasar el mouse por la tarjeta */
+.concept-card:hover .icon-svg {
+  transform: scale(1.15);
+}
+
+/* --- TEXTOS DENTRO DE LA TARJETA --- */
+.concept-card h3 {
+  color: var(--color-primary); /* Título oscuro (Azul Petróleo) */
+  font-size: 1.25rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.concept-card p {
+  color: #666; /* Texto gris para lectura cómoda sobre blanco */
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* --- OLA DE SALIDA (BLANCA) --- */
+/* Conecta con la siguiente sección que tiene fondo blanco */
+.why-wave-bottom {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    line-height: 0;
+    z-index: 1;
+}
+
+.why-wave-bottom svg {
+    display: block;
+    width: 100%;
+    height: 100px;
+    min-width: 100%;
+}
+
+.why-wave-bottom path {
+    fill: #ffffff; /* Color de la siguiente sección */
+}
